@@ -18,7 +18,7 @@ template is `../template-web-app/`.
 | `docs/README.md` | Index of the documentation |
 | `docs/development/coding-standard.md` | Naming, comments, Python (3.8), ROS 2, C++, shell, tests, CI, review checklist |
 | `docs/development/ci.md` | CI jobs, path filters, timeouts |
-| `docs/development/bug-doc-template.md`, `bug-doc-example.md` | Bug write-up template and a fictional filled example |
+| `docs/development/bug-doc-template.md`, `bug-doc-example.md` | Template for the bug write-up that is posted as a comment on the issue, and a completed example for an invented bug |
 | `.github/ISSUE_TEMPLATE/` | Bug report and feature request templates |
 
 The files cross-reference each other by section number. Before you delete or

@@ -100,11 +100,12 @@ Then, **on GitHub**:
 
 ## 3. Bug documentation
 
-Every issue typed `Bug` gets a deep technical write-up: root cause, the
-cross-layer data pipeline, the files-and-connections map, the real diffs, and how
-it was verified. It is the engineering record that a one-paragraph issue body
-cannot carry. Triage and tracking stay in GitHub Issues per §1; the write-up
-complements the ticket and lives on it.
+Every issue of type `Bug` gets a short resolution write-up that states the root
+cause, the change that fixed it, and how the fix was verified. The write-up does
+not repeat the issue body, which already describes what the user saw and how to
+reproduce it. It does not contain code either: the pull request contains the
+diff, and the write-up links the pull request. Triage and tracking stay in GitHub
+Issues per §1; the write-up complements the ticket and lives on it.
 
 Write it from
 [`docs/development/bug-doc-template.md`](docs/development/bug-doc-template.md), and
@@ -132,8 +133,8 @@ body still has to stand on its own for a reviewer who has not opened the issue.
 | # | Step | Action |
 |---|------|--------|
 | 1 | **REPRODUCE** | Confirm the bug first. If you cannot reproduce it, it stays open. |
-| 2 | **DOC START** | `cp docs/development/bug-doc-template.md /tmp/issue-<n>.md` (`<n>` = the GitHub issue number), a scratch file **outside** the repo.<br>Fill **Problem** and **Root cause** (bullets) as you diagnose. |
-| 3 | **FILL WHILE FIXING** | As you edit code, fill **Data pipeline**, **Files & connections** and **Code changes** as you go (`grep -n "<symbol>" <file>` for real line numbers; the pipeline shows where it broke against where you fixed it). |
+| 2 | **DOC START** | `cp docs/development/bug-doc-template.md /tmp/issue-<n>.md` (`<n>` = the GitHub issue number), a scratch file **outside** the repo.<br>Fill **Root cause** (bullets) as you diagnose. |
+| 3 | **FILL WHILE FIXING** | As you edit code, fill **Fix**. Write one bullet per change in plain language, describe what the regression test checks, and add the pull request link once the pull request is open. Do not include code or diffs, because the pull request contains them. |
 | 4 | **VERIFY** | backend: `curl` the endpoint. Robot behaviour: on a test stand. {{UI-side bugs: where they are verified, for example in the web application repository}}. Fill **Verification** once the bug is actually gone. |
 | 5 | **POST** | `gh issue comment <n> --body-file /tmp/issue-<n>.md`, before asking for review. Keep editing that comment as things change. |
 | 6 | **CLOSE** | Once verified **live**, make sure the comment reflects the verified state, then close the issue, or let a `Fixes #<n>` commit close it on merge. |
@@ -143,7 +144,8 @@ body still has to stand on its own for a reviewer who has not opened the issue.
 1. **No fix without a reproduction** (step 1). We do not fix ghosts.
 2. **The bug must be gone after the fix**, verified by re-running the *same* repro
    steps. "Looks fine" does not count.
-3. **Fill the doc while you fix.** Root cause and files are freshest then.
+3. **Fill the doc while you fix.** The details of the root cause are easiest to
+   record accurately while you work on the fix.
 4. **Every doc must let a new engineer redo the test** without asking anyone.
 5. **The doc lives on the issue.** One comment per bug, kept up to date. Nothing
    bug-specific is ever committed to the repo.
@@ -153,14 +155,10 @@ body still has to stand on its own for a reviewer who has not opened the issue.
 ### What every bug doc must contain
 
 Copy [`docs/development/bug-doc-template.md`](docs/development/bug-doc-template.md)
-and follow its inline guidance. Required sections: `Problem` · `Root cause`
-(bullets) · `Fix` (bullets) · `Data pipeline` (**mandatory**, even for a bug that
-touches one layer) · `Files & connections` (table) · `Code changes` (every
-changed file, real diffs) · `Verification` · `Notes` · layers legend.
-
-The layers a data pipeline traces are defined in {{LINK to the document that
-defines the system's layers}}. A bug doc traces all of them even when this repo
-holds only some; that is the point of the data pipeline section.
+and follow its inline guidance. The required sections are `Root cause`, `Fix`,
+`Verification` and `Notes`.
+[`docs/development/bug-doc-example.md`](docs/development/bug-doc-example.md)
+shows a completed doc for an invented bug.
 
 ### Tooling reality (be honest about the gaps)
 
@@ -174,8 +172,8 @@ Say here what CI covers and what it leaves to a by-hand check. Typical entries:
   Say what its CI covers. A fix that spans repositories needs an issue in each,
   cross-linked.
 - {{WHETHER a red CI blocks the merge, and who decides if it does not.}}
-- **Line numbers in docs drift.** They are a snapshot at the time of the fix. For
-  long-lived accuracy, cite the function or symbol name instead of the line.
+- **Line numbers in docs become wrong when the code changes.** Cite the function
+  or symbol name instead of the line number.
 
 ## 4. Review, test and close
 

@@ -22,7 +22,7 @@
 | `docs/development/testing.md` | 测试放在哪里，测试必须守住什么 |
 | `docs/development/ci.md` | CI 任务、路径过滤、超时 |
 | `docs/development/releases.md` | 发版流程 |
-| `docs/development/bug-doc-template.md`、`bug-doc-example.md` | bug 文档模板，以及一份虚构的填写示例 |
+| `docs/development/bug-doc-template.md`、`bug-doc-example.md` | bug 说明的模板（作为评论发到 issue 上），以及一份用虚构 bug 填写的示例 |
 | `.github/ISSUE_TEMPLATE/` | bug 报告和功能请求模板 |
 
 这些文件按章节编号互相引用（例如 `AGENTS.md §9` 和 `coding-standard.md §4`）。

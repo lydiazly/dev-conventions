@@ -38,7 +38,7 @@ Working on the code. The process these sit inside is
 | [ci.md](development/ci.md) | The CI jobs, what triggers each one, their time limits, what is not covered, how to turn CI off and on, and how to reproduce a failure locally |
 | {{LINK to another development document}} | {{WHAT it covers}} |
 | [bug-doc-template.md](development/bug-doc-template.md) | The template to copy for every bug write-up, per [CONTRIBUTING.md](../CONTRIBUTING.md) §3 |
-| [bug-doc-example.md](development/bug-doc-example.md) | A complete filled bug doc to mirror, especially its data pipeline section |
+| [bug-doc-example.md](development/bug-doc-example.md) | A completed bug doc for an invented bug, which shows the format |
 
 ## operations/
 

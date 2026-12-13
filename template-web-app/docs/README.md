@@ -25,7 +25,7 @@ dated records that are no longer maintained.
 | Document | What it covers |
 | --- | --- |
 | {{LINK: architecture document}} | {{WHAT: the subsystem or layer it explains, and the questions it answers}} |
-| {{LINK: layers document}} | {{WHAT: the layers that the architecture documents and every bug doc's data pipeline are numbered against, and which part of the system owns each}} |
+| {{LINK: layers document}} | {{WHAT: the layers that the architecture documents are numbered against, and which part of the system owns each}} |
 
 ## development/
 
@@ -43,7 +43,7 @@ Working on the code. The process these sit inside is
 | [backend-development.md](development/backend-development.md) | Writing server code: checking for an existing API before adding one, the consumers a changed endpoint has, keeping mocks in step, async and logging conventions |
 | [testing.md](development/testing.md) | Where the tests are and how to run them, what a test has to guard to be kept, what is not covered and why, and the conventions tests here follow |
 | [bug-doc-template.md](development/bug-doc-template.md) | The template to copy for every bug write-up, per [CONTRIBUTING.md](../CONTRIBUTING.md) §3 |
-| [bug-doc-example.md](development/bug-doc-example.md) | A complete filled bug doc to mirror, especially its data pipeline section |
+| [bug-doc-example.md](development/bug-doc-example.md) | A completed bug doc for an invented bug, which shows the format |
 
 ## operations/
 

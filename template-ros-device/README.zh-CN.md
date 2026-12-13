@@ -17,7 +17,7 @@
 | `docs/README.md` | 文档索引 |
 | `docs/development/coding-standard.md` | 命名、注释、Python (3.8)、ROS 2、C++、shell、测试、CI、评审清单 |
 | `docs/development/ci.md` | CI 任务、路径过滤、超时 |
-| `docs/development/bug-doc-template.md`、`bug-doc-example.md` | bug 文档模板，以及一份虚构的填写示例 |
+| `docs/development/bug-doc-template.md`、`bug-doc-example.md` | bug 说明的模板（作为评论发到 issue 上），以及一份用虚构 bug 填写的示例 |
 | `.github/ISSUE_TEMPLATE/` | bug 报告和功能请求模板 |
 
 这些文件按章节编号互相引用。删除或重新编号某一章之前，先搜索对它的引用。

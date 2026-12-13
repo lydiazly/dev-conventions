@@ -22,7 +22,7 @@ repository, replace the placeholders, and delete what the project does not need.
 | `docs/development/testing.md` | Where tests are, what a test must guard |
 | `docs/development/ci.md` | CI jobs, path filters, timeouts |
 | `docs/development/releases.md` | Release procedure |
-| `docs/development/bug-doc-template.md`, `bug-doc-example.md` | Bug write-up template and a fictional filled example |
+| `docs/development/bug-doc-template.md`, `bug-doc-example.md` | Template for the bug write-up that is posted as a comment on the issue, and a completed example for an invented bug |
 | `.github/ISSUE_TEMPLATE/` | Bug report and feature request templates |
 
 The files cross-reference each other by section number (for example

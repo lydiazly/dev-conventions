@@ -75,6 +75,28 @@ are for later ones, so check an API, a launch argument, a parameter or a message
 field against the robot's distribution before you use it. §6 says what the
 Python version means for type annotations.
 
+**Use uv for Python environments.** On a development machine, run these from
+{{API_DIR}}:
+
+```sh
+uv venv --seed --python {{ROBOT_PYTHON, for example 3.8}} .venv
+uv pip install --python .venv/bin/python -r requirements.txt -r requirements-dev.txt
+uvx <tool>    # run a tool such as ruff without installing it
+```
+
+Always pass `--seed`. Call pip as `.venv/bin/python -m pip`, never as a bare
+`pip`. A script that builds a venv uses uv when it is on `PATH` and falls back
+to `python3 -m venv` when it is not. Build and run the ROS workspace in
+{{ROS_WS_DIR}} with the system Python, outside any uv venv.
+
+**If uv is missing** (`uv --version` fails), ask the developer whether to
+install it, with the command for the machine's OS from the
+[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/#installation-methods):
+`brew install uv` on macOS, the standalone installer on Linux, and
+`winget install --id=astral-sh.uv -e` on Windows. Wait for the answer (§10). If
+the developer declines, use `python3 -m venv` and say which Python version the
+venv got.
+
 ## 2. Simplicity First
 
 **Minimum code that solves the problem. Nothing speculative.**

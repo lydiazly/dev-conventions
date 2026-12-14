@@ -80,8 +80,8 @@ Python version means for type annotations.
 **Minimum code that solves the problem. Nothing speculative.**
 
 - No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
+- No abstractions for single-use code. If uncertain, ask.
+- No "flexibility" or "configurability" that wasn't requested. If uncertain, ask.
 - No error handling for impossible scenarios.
 - If you write 200 lines and it could be 50, rewrite it.
 
@@ -278,16 +278,15 @@ repository root (`README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`,
 generated or verbatim-copied documents}}.
 
 **Language.** Documentation is written for software developers. Be clear,
-logical and direct: say what a thing does and how to use it, in the fewest words
-that stay precise. Avoid these three habits:
+logical and direct: say what a thing does, how to use it, and what the outcome is. Be concise and precise. Every sentence should be complete, without clipped or fragmented, telegram-style wording. Avoid these three habits:
 
-- Ornamental or roundabout phrasing. Plain technical English reads faster.
+- Ornamental or roundabout phrasing. Metaphors. Plain technical English reads faster.
 - The "X is A, not B" and "not A but B" constructions. State what is true and
   stop. If a contrast genuinely carries information, give it its own sentence.
 - Em dashes (`—`). A comma, a colon, a full stop or parentheses will do.
 
 **Comments.** A comment explains why the code is written this way, in complete
-sentences that a developer can follow without the conversation or the pull
+sentences following the language requirements above that a developer can follow without the conversation or the pull
 request that produced it. It states only what you checked against the code or
 against a source it cites, and describes the code as it is now: the change
 itself goes in the commit message. It names the constant, the issue or the

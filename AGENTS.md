@@ -58,8 +58,7 @@ Creating a worktree is local work and needs no go-ahead.
 - **Link the issue**, if there is one: end with `Fixes #<n>` to close it on
   merge, or `Refs #<n>` when the commit only relates to it.
 - **One logical change per commit.** Don't mix unrelated edits.
-- **Never commit directly to `main`**, and never commit secrets, large
-  binaries, or generated artifacts.
+- **Never commit secrets**, large binaries, or generated artifacts.
 - Stage named files (`git add -v <files>`) and check what is staged
   (`git diff --cached --name-only`) before you commit.
 

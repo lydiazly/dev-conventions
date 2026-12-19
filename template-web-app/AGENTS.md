@@ -1,14 +1,11 @@
 # AGENTS.md
 
-Canonical agent instructions for this repo.
-Behavioral guidelines to reduce common LLM coding mistakes.
-Edit this file, not `CLAUDE.md`. `CLAUDE.md` imports this file.
-
-**Tradeoff:** §1 to §4 prioritise caution over speed. For a trivial task, use
-judgment. The approvals that §5 and §10 require apply to every task.
+This file holds the canonical agent instructions for this repo. `CLAUDE.md`
+imports it, so add rules here.
 
 In this file, **the developer** means the person working with the agent in the
-current session, and **user** means someone who uses the product.
+current session, and **user** means someone who uses the product. The approvals
+that §5 and §10 require apply to every task, however small.
 
 ## This project
 
@@ -31,6 +28,7 @@ before you write code; skip the ones that do not.
 
 | What you are changing | Read first |
 | --- | --- |
+| Any code | [`docs/development/coding-standard.md`](docs/development/coding-standard.md) |
 | Anything under {{FRONTEND_DIR, for example `frontend/`}} | [`docs/development/frontend-development.md`](docs/development/frontend-development.md) |
 | Text shown on a page, or code that shows it | [`docs/development/i18n-development.md`](docs/development/i18n-development.md), then [`docs/development/ui-translations.md`](docs/development/ui-translations.md) for the entry format and the glossary |
 | Anything under {{BACKEND_DIR, for example `backend/` and the mock of the upstream API}} | [`docs/development/backend-development.md`](docs/development/backend-development.md) |
@@ -43,13 +41,12 @@ before you write code; skip the ones that do not.
 
 ## 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
-
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+**Settle what you can, and ask about the rest.** Where the code, a document
+checked against it, or a sensible default answers a question, decide, and state
+the assumption in your report. Ask when the request can be read in
+more than one way and the readings lead to different behaviour, when the request
+and the code disagree, and before anything that is hard to undo. If a simpler or
+sounder approach than the one asked for exists, say so before you start.
 
 **The code is the source of truth.** Documents, comments, issues and pull
 request descriptions, in any repo, can be out of date or wrong. Check one
@@ -93,66 +90,52 @@ venv got.
 
 ## 2. Simplicity First
 
-**Minimum code that solves the problem. Nothing speculative.**
+Write the smallest change that solves the problem properly: no options,
+configuration or abstraction nobody asked for, and no handling for cases that
+cannot occur. A workaround that leaves the defect in place does not count as
+the smaller change.
 
-- No features beyond what was asked.
-- No abstractions for single-use code. If uncertain, ask.
-- No "flexibility" or "configurability" that wasn't requested. If uncertain, ask.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+## 3. Scope and Existing Code
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+**Every changed line traces to the developer's request**, or to the root cause
+that request led you to. Remove what your change made unused, and leave
+unrelated code, comments and formatting as they are.
 
-## 3. Surgical Changes
+**New and changed code follows the standards** in
+[coding-standard.md](docs/development/coding-standard.md) and the frontend and
+backend documents, even where the code around it does not. Existing code is not a
+template: check a pattern against the standards before you copy it.
 
-**Touch only what you must. Clean up only your own mess.**
+**A refactor or redesign starts from what the system has to do.** The current
+structure, names and patterns do not limit it. Before you start, agree with the
+developer which behaviour and contracts have to stay, and check those before and
+after. Update the documents that describe the old structure in the same branch.
 
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
+**Fix the cause.** When the defect sits in existing code, fix it there instead
+of working around it in your own code. If the proper fix goes beyond the request,
+such as a refactor across several callers, say what it would change and why
+before you start, and keep it in its own commit or pull request.
 
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
+**A problem you notice outside the request is reported** with the work: what it
+is, where, and what a fix would take. Propose a GitHub issue for anything worth
+tracking, and open it once the developer says so (§5). Do not fix it in passing.
 
-When you find a problem outside your change:
-- Report it when you report the work: what it is, where, what a fix would take.
-- **Propose a GitHub issue for anything worth tracking**, and open it once the
-  developer says so (§5). A finding that lives only in a chat message is gone by
-  the next session.
-- Don't fix it in passing, and don't widen the branch to cover it.
+## 4. Verification
 
-The test: Every changed line should trace directly to the developer's request.
+**Turn the request into a check before you write code**: a test that fails
+until the bug is fixed, a test of what a feature promises, or a page to open and
+use. Then work until the check passes.
 
-## 4. Goal-Driven Execution
+Run the suites the change touches, as
+[testing.md](docs/development/testing.md) lists them, and {{TYPE_CHECK_COMMAND,
+for example `npm run build`}} after a frontend change. For anything a page shows,
+also open the page and use the changed part, including what it shows when the
+service behind it is unavailable.
 
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
-**Tests check what the code should do.** Take a test's cases and expected values
-from the issue, the requirement or the contract its consumer relies on. Do not
-copy them from what the code under test returns, or from a document, a comment
-or a design you have not checked against the code and the issue. When these
-disagree, or the intended behaviour is unclear, ask before you write the test.
-An automated test is deterministic and isolated, and runs without external
-hardware or services connected: it uses no wall clock or fixed sleep, no network
-or hardware, and no state another test left behind. A flaky test gets an issue
-and a fix, and is never rerun just to get a pass. The rules are in
+**Tests check what the code should do.** Take expected values from the issue,
+the requirement or the contract a consumer relies on, never from what the code
+under test returns. Tests must not use real hardware, the network, the
+wall clock or a fixed sleep. The rules are in
 [coding-standard.md §9](docs/development/coding-standard.md#9-tests).
 
 **Before you call a change done:**
@@ -169,23 +152,15 @@ and a fix, and is never rerun just to get a pass. The rules are in
 evidence, and the next step, in a few lines. How you got there is not part of
 it.
 
-**§1 to §4 are working when** diffs contain fewer unnecessary changes, fewer
-changes have to be rewritten because they were overcomplicated, and clarifying
-questions come before implementation rather than after mistakes.
-
 ## 5. Git & Commits
 
 Commits, pull requests and merges follow `CONTRIBUTING.md` §2 to §5. On top of
 that, as an agent:
 
-**Ask before anything that leaves the working tree.** Never `git commit`,
-`git push`, open a pull request, or file an issue on your own initiative:
-propose it and wait for explicit approval. This binds AI assistants and
-agent-driven workflows too, including plugin skills that execute plans: they may
-read and edit files freely, but each commit, push, `gh pr create`, and
-`gh issue create` needs its own go-ahead. Approval for one action is not
-approval for the next. Editing files locally is not covered, and needs no
-confirmation.
+**Ask before anything that leaves the working tree.** Each `git commit`,
+`git push`, `gh pr create` and `gh issue create` needs its own go-ahead from the
+developer, whatever skill or workflow is running. Editing files locally needs
+none.
 
 **Start every branch in its own worktree.** The main checkout stays on `main`.
 From the top of the main checkout, create the branch and its worktree together
@@ -240,12 +215,10 @@ only that pull request's worktree, and leave the others as they are.
 
 ## 6. Python Style
 
-Replace this section with the rules of the project's language if it is not
-Python.
-
-- **Formatting:** follow Ruff formatting; max line length 88 characters.
-- **Type annotations:** add them wherever practical. Use `|` for optionals (`str | None`, not `Optional[str]`) and built-in generics (`list`, `dict`, `tuple`), never the deprecated `typing.List`/`Dict`/`Tuple`. These need Python 3.10 or later; adjust to the runtime in §1.
-- **Docstrings:** Google style. One-line docstrings are fine for short, self-evident functions; use the multi-line form (with `Args`/`Returns`/`Raises`) when there's more to document.
+Python follows [coding-standard.md](docs/development/coding-standard.md) §5 and
+§8: type annotations wherever practical, Google-style docstrings, and Ruff's
+style within 88 columns for the lines you write. Replace this section if the
+project's language is not Python.
 
 ## 7. Bug Handling
 
@@ -257,15 +230,11 @@ the doc on the issue is outward-facing, so it waits for the developer's go-ahead
 
 Keep this section only if the project uses the superpowers skills.
 
-This repo overrides the superpowers skills' default output locations. **Write design
-specs to `.superpowers/specs/`** (not `docs/superpowers/specs/`) and **implementation
-plans to `.superpowers/plans/`** (not `docs/superpowers/plans/`), keeping the skills'
-`YYYY-MM-DD-<name>.md` filename convention. This applies to the brainstorming,
-writing-plans, and subagent/plan-execution skills for everyone using this repo.
-
-Specs and plans **are** committed. Only `.superpowers/sdd/` is not: it is a
-plan-execution scratch workspace (ledger, task briefs, review packages) that ignores
-itself via its own `.gitignore`, and it can be deleted once the work it tracks is merged.
+Write superpowers design specs to `.superpowers/specs/` and implementation plans
+to `.superpowers/plans/`, named `YYYY-MM-DD-<name>.md`, in place of the skills'
+defaults under `docs/superpowers/`. Specs and plans are committed.
+`.superpowers/sdd/` is the plan-execution scratch space: its own `.gitignore`
+keeps it out of git, and it can be deleted once its work is merged.
 
 ## 9. Documentation
 
@@ -287,14 +256,9 @@ logical and direct: say what a thing does, how to use it, and what the outcome i
   stop. If a contrast genuinely carries information, give it its own sentence.
 - Em dashes (`—`). A comma, a colon, a full stop or parentheses will do.
 
-**Comments.** A comment explains why the code is written this way, in complete
-sentences following the language requirements above that a developer can follow without the conversation or the pull
-request that produced it. It states only what you checked against the code or
-against a source it cites, and describes the code as it is now: the change
-itself goes in the commit message. It names the constant, the issue or the
-document that defines a value instead of copying the value, and is three lines
-or fewer inside a function body, or up to eight for a constraint the code cannot
-show. A longer explanation goes in a document under `docs/`. The rules are in
+**Comments** say why the code is written this way, describe the code as it is
+now, and state only what you checked. The change itself goes in the commit
+message. The rules, including length, are in
 [coding-standard.md §4](docs/development/coding-standard.md#4-comments-and-docstrings).
 
 **Keep documentation current.** After changing behaviour, an API, a
@@ -397,43 +361,26 @@ the machine runs after its next restart or build. Work there like this:
 
 Adapt or delete this section.
 
-The version lives in {{VERSION_FILE}}, starts at **0.1.0**, and moves rarely and
-deliberately. Which build is running is a separate question, answered
-automatically: {{BUILD_STAMP, for example the build stamps each artifact from
-`git describe`}}.
-
-- **Do not bump the version for an ordinary change**, and do not introduce a
-  per-change bump anywhere. Every branch would edit the same line, and the build
-  stamp already answers the question a counter is reaching for.
-- **Raise a bump rather than making one silently**, when a change has earned it.
-- **Bump with the package manager, not an editor**, so that lock files move too:
-  {{BUMP_COMMAND, for example `npm version 0.1.1 --no-git-tag-version`}}.
-
-`CONTRIBUTING.md` §6 carries the reasoning. A release tags the version in
-{{every repository that ships it}}; the procedure is in
-{{LINK to the release document}}.
+The version in {{VERSION_FILE}} moves rarely and on purpose. Do not bump it for an
+ordinary change: {{BUILD_STAMP, for example the build stamp the console prints at
+startup}} already says which build is running. When a change needs a version
+bump, raise it with the developer. Once agreed, bump it with {{BUMP_COMMAND, for
+example `npm version <x.y.z> --no-git-tag-version`}}, which moves the lock file
+too. The reasoning is in `CONTRIBUTING.md` §6, and the release procedure in
+[releases.md](docs/development/releases.md).
 
 ## 13. Frontend Development
 
-UI code follows
-[`docs/development/frontend-development.md`](docs/development/frontend-development.md).
-Read it before touching {{FRONTEND_DIR}}.
-
-One rule from it belongs here, because it decides what you may touch: existing
-code that breaks those conventions is **reported rather than rewritten**, and
-becomes an issue rather than a detour. That is §3 applied to style.
-
 Every change keeps the interface languages working: text a page shows goes
 through `t()` with an entry in each language, and values that are sent, saved or
-compared are never translated. The rules are in
-[`docs/development/i18n-development.md`](docs/development/i18n-development.md).
+compared are never translated
+([i18n-development.md](docs/development/i18n-development.md)).
 
 ## 14. Backend Development
 
-Server code and APIs follow
-[`docs/development/backend-development.md`](docs/development/backend-development.md).
-Read it before touching {{BACKEND_DIR}}. Two rules from it belong here, being
-the ones most often skipped:
+Two rules from
+[backend-development.md](docs/development/backend-development.md) are the ones
+most often skipped:
 
 - **Look for an existing API before adding one.** Search {{WHERE: the route
   modules, the mock's coverage table, the event tables}}. A new endpoint is

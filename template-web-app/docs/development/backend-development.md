@@ -4,6 +4,9 @@ How to write server code for `{{BACKEND_DIR}}` and its stand-in `{{MOCK_DIR}}`.
 Read it before changing anything under either directory, and before adding,
 changing or removing any API.
 
+The files and modules named here describe the current code. A redesign may change
+them. Update this document in the same branch.
+
 {{OTHER_SERVICES: other services in the repository that have their own README,
 and which rules here apply to them. Delete the paragraph if there are none.}}
 

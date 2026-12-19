@@ -10,7 +10,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `AGENTS.md` | 面向 AI agent 和开发者的规则：行为准则（§1 至 §4）、git（§5）、文档（§9）、仓库之外的操作（§10）、前端和后端（§13、§14） |
+| `AGENTS.md` | 面向 AI agent 和开发者的规则：怎样思考、界定范围和验证改动（§1 至 §4）、git（§5）、文档（§9）、仓库之外的操作（§10）、前端和后端（§13、§14） |
 | `CLAUDE.md` | 导入 `AGENTS.md` 的桩文件 |
 | `CONTRIBUTING.md` | issue 分流、分支、提交、pull request、bug 文档、评审、版本管理 |
 | `docs/README.md` | 文档索引 |
@@ -38,9 +38,9 @@
 
 ## 开发规范
 
-[AGENTS.md](AGENTS.md) 规定了 agent 和开发者要遵守的规则，其中 §1 至 §4 采用了
-[Claude Code Guidelines](https://github.com/multica-ai/andrej-karpathy-skills)，
-以减少 LLM 的代码编写错误。[CONTRIBUTING.md](CONTRIBUTING.md) 规定了 issue、
+[AGENTS.md](AGENTS.md) 规定了 agent 和开发者要遵守的规则，其中 §1 至 §4 以
+[Claude Code Guidelines](https://github.com/multica-ai/andrej-karpathy-skills)
+为基础（这套准则用于减少 LLM 的代码编写错误），并按模板里的编码规范做了修改。[CONTRIBUTING.md](CONTRIBUTING.md) 规定了 issue、
 分支和 pull request 的流程，
 [docs/development/coding-standard.md](docs/development/coding-standard.md)
 是编码规范。模板规定了以下约定，它们没有需要填写的占位符：

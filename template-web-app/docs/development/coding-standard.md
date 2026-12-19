@@ -25,8 +25,11 @@ replace the rest with its own.
 
 ## 1. Scope and existing code
 
-- **New code follows this standard.** Existing code is changed to follow it only
-  when the change has another reason to touch those lines.
+- **New and changed code follows this standard**, even where the code around it
+  does not. Existing code is not a template: check a pattern against this
+  standard before you copy it.
+- **A refactor or redesign may replace the current structure.** AGENTS.md §3 says
+  what to settle before it starts.
 - **Do not reformat or restyle code you are not otherwise changing.** A style
   fix mixed into a feature buries the real change in the diff.
 - **A violation you walk past is reported**, and becomes a GitHub issue if it is
@@ -44,8 +47,8 @@ replace the rest with its own.
   passes code the target machine rejects.
 - **Smallest change that solves the problem.** No speculative options, no
   abstraction with one caller, no handling for cases that cannot occur.
-- **Reuse before you write.** Search for an existing helper, component, route or
-  event first. Name where the lists are kept.
+- **Reuse before you write.** Search for a helper, component, route or event that
+  already does the job. Name where the lists are kept.
 - **Fail where it happened.** Do not swallow an exception or substitute a
   default several layers below the code that needs to know.
 - **No secrets in the repository.** Configuration comes from the environment;
@@ -182,8 +185,7 @@ validation, logging, mock parity) are in
 - Imports at the top of the module, in three groups separated by a blank line:
   standard library, third party, this repository. Inside a package, import
   its own modules relatively.
-- One concept per module. A module that grows past one responsibility is split
-  along the existing directory layout.
+- One concept per module. Split a module that grows past one responsibility.
 - Module-level `logger = logging.getLogger(__name__)`. No `print()` outside
   command-line scripts.
 - Paths with `pathlib.Path`. Text files opened with `encoding="utf-8"`.

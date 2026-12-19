@@ -3,6 +3,9 @@
 How to write UI code for `{{FRONTEND_DIR: path of the frontend, for example frontend/}}`.
 Read it before changing anything under that directory.
 
+The directories, components and classes named here describe the current code. A
+redesign may change them. Update this document in the same branch.
+
 ## Reuse before you write
 
 Extend what exists instead of adding a near-duplicate.
@@ -106,10 +109,11 @@ holds the values. Material says which rule applies, the tokens say which number.
   one shadow, `--shadow`, is for what floats above the page: menus, popovers,
   modals and toasts. Wanting a second means the hierarchy needs rethinking.
 
-**Existing code that breaks these rules is reported rather than rewritten**, and
-anything worth tracking becomes a GitHub issue rather than a detour. AGENTS.md §3
-has the procedure. Fixing violations you walked past buries the real change in
-noise.
+**New and changed code follows these rules**, even where the code around it
+does not. Existing code that breaks them and that your change does not otherwise
+touch is reported, and anything worth tracking is proposed as a GitHub issue
+(AGENTS.md §3). Fixing unrelated violations makes the real change harder to
+review.
 
 ## One screen, one job
 
@@ -591,7 +595,7 @@ stacking, such as controls over an image.
 
 A phone layout is part of the work.
 
-- **Match the existing breakpoints.** The stylesheet uses 1024px, 768px and
+- **Use the shared breakpoints.** The stylesheet uses 1024px, 768px and
   640px; components add 480px. 768px is the main one, and `.grid-*` already
   collapses at 1024px and 640px.
 - **Below 768px the sidebar is an off-canvas drawer.** State lives in

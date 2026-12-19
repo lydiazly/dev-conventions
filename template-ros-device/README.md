@@ -12,7 +12,7 @@ template is `../template-web-app/`.
 
 | File | Purpose |
 | --- | --- |
-| `AGENTS.md` | Rules for AI agents and developers: behaviour (§1 to §4), git (§5), docs (§9), actions outside the repo (§10), working on a robot (§11) |
+| `AGENTS.md` | Rules for AI agents and developers: how to think, scope and verify a change (§1 to §4), git (§5), docs (§9), actions outside the repo (§10), working on a robot (§11) |
 | `CLAUDE.md` | Stub that imports `AGENTS.md` |
 | `CONTRIBUTING.md` | Issue triage, branches, commits, pull requests, bug documentation, review, versioning by build stamp |
 | `docs/README.md` | Index of the documentation |
@@ -52,8 +52,9 @@ renumber a section, search for references to it.
 ## Development conventions
 
 [AGENTS.md](AGENTS.md) sets the rules for agents and developers. Its §1 to §4
-adopt the [Claude Code Guidelines](https://github.com/multica-ai/andrej-karpathy-skills)
-to reduce common LLM coding mistakes. [CONTRIBUTING.md](CONTRIBUTING.md) sets
+are based on the [Claude Code Guidelines](https://github.com/multica-ai/andrej-karpathy-skills),
+which reduce common LLM coding mistakes, and are adapted to the coding standard
+in this template. [CONTRIBUTING.md](CONTRIBUTING.md) sets
 the workflow for issues, branches and pull requests, and
 [docs/development/coding-standard.md](docs/development/coding-standard.md) holds
 the coding rules. The template sets the following conventions, and they have no

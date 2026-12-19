@@ -34,7 +34,7 @@ Working on the code. The process these sit inside is
 
 | Document | What it covers |
 | --- | --- |
-| [coding-standard.md](development/coding-standard.md) | The rules every change follows across the repository: naming, comments and docstrings, Python on 3.8, ROS 2 nodes on Foxy, C++, shell, formatting and linting, tests, dependencies, CI and deployment, commits, and the review checklist |
+| [coding-standard.md](development/coding-standard.md) | The rules every change follows across the repository: naming, comments and docstrings, Python on 3.8, ROS 2 nodes on Foxy, C++, shell, formatting and linting, tests, dependencies, CI and deployment, and commits |
 | [ci.md](development/ci.md) | The CI jobs, what triggers each one, their time limits, what is not covered, how to turn CI off and on, and how to reproduce a failure locally |
 | {{LINK to another development document}} | {{WHAT it covers}} |
 | [bug-doc-template.md](development/bug-doc-template.md) | The template to copy for every bug write-up, per [CONTRIBUTING.md](../CONTRIBUTING.md) §3 |

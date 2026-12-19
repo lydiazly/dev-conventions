@@ -111,8 +111,7 @@ git branch -d <branch>
 
 `git worktree remove` refuses a worktree with modified or untracked files:
 report them and leave the worktree, since `--force` needs the developer's
-go-ahead. Remove only that pull request's worktree, and leave the others as
-they are.
+go-ahead. Remove only that pull request's worktree.
 
 ## 2. Documentation
 

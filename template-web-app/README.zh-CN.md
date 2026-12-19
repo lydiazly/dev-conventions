@@ -10,11 +10,11 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `AGENTS.md` | 面向 AI agent 和开发者的规则：怎样思考、界定范围和验证改动（§1 至 §4）、git（§5）、文档（§9）、仓库之外的操作（§10）、前端和后端（§13、§14） |
+| `AGENTS.md` | 面向 AI agent 和开发者的规则：怎样思考、界定范围和验证改动（§1 至 §4）、git（§5）、文档（§9）、仓库之外的操作（§10） |
 | `CLAUDE.md` | 导入 `AGENTS.md` 的桩文件 |
 | `CONTRIBUTING.md` | issue 分流、分支、提交、pull request、bug 文档、评审、版本管理 |
 | `docs/README.md` | 文档索引 |
-| `docs/development/coding-standard.md` | 命名、注释、Python、TypeScript 和 Vue、shell、测试、CI、评审清单 |
+| `docs/development/coding-standard.md` | 命名、注释、Python、TypeScript 和 Vue、shell、测试、CI |
 | `docs/development/frontend-development.md` | 前端设计、组件、异步、无障碍、控制台 |
 | `docs/development/i18n-development.md` | 页面上的文字怎样翻译 |
 | `docs/development/ui-translations.md` | 翻译的条目格式和术语表 |

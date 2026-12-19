@@ -1,7 +1,7 @@
 # Coding standard
 
 The rules every change to this repository follows: naming, comments, Python,
-ROS 2, C++, shell, formatting, tests, CI and review. It covers the whole
+ROS 2, C++, shell, formatting, tests and CI. It covers the whole
 repository and links to the documents that hold the detail:
 
 | Area | Detail lives in |
@@ -26,30 +26,23 @@ say which, and that the shared rules are kept the same in all of them.}}
   standard before you copy it.
 - **A refactor or redesign may replace the current structure.** AGENTS.md §3 says
   what to settle before it starts.
-- **Do not reformat or restyle code you are not otherwise changing.** A style
-  fix mixed into a feature buries the real change in the diff.
-- **A violation you walk past is reported**, and becomes a GitHub issue if it is
-  worth tracking (AGENTS.md §3).
-- **Bulk changes go in their own pull request**: a repository-wide `ruff format`
-  or `clang-format`, an import sort, a rename across files. Each needs agreement
-  first, because it conflicts with every open branch.
+- **Do not reformat or restyle code you are not otherwise changing.** Report a
+  violation you notice (AGENTS.md §3).
+- **Bulk changes go in their own pull request**, such as a repository-wide format
+  or a rename across files. Each needs agreement first, because it conflicts with
+  every open branch.
 - **Out of scope:** {{VENDORED_DIR: the directory of third-party code}} (edited
   only when necessary and recorded in its README), {{OBSOLETE_PATHS: obsolete
   packages and directories, if any}}, and `docs/archive/`.
 
 ## 2. General rules
 
-- **The code is the source of truth.** Check a document or comment against the
-  code before you rely on it.
 - **Write for the robot**: Ubuntu 20.04, the system Python 3.8, ROS 2 Foxy. A
   development machine with a newer Python or ROS distribution accepts code the
   robot rejects. Check every ROS API, launch argument, parameter and message
   field against Foxy.
-- **Smallest change that solves the problem.** No speculative options, no
-  abstraction with one caller, no handling for cases that cannot occur.
-- **Reuse before you write.** Search {{API_DIRS: the API service's routes and
-  services directories}} and the existing ROS packages for a route, helper or
-  node that already does the job.
+- **Reuse before you write.** Search the API service and the existing ROS packages
+  for a route, helper or node that already does the job.
 - **Fail where it happened.** Do not swallow an exception or substitute a
   default several layers below the code that needs to know.
 - **Stopping is safe by default.** Code on {{MOTION_PATHS: the paths that move
@@ -104,44 +97,28 @@ All comments, docstrings, identifiers and commit messages are in English.
 - a unit, frame or sign convention wherever a number carries one (m/s, rad,
   `base_link`, positive yaw is left).
 
-Do not write comments that restate the code, narrate history ("changed from X
-to Y"), or carry commented-out code. Git keeps the history.
+**Describe the code as it is now.** A comment does not restate the code, report
+the change that produced it ("added a retry", "fixed per review"), or keep
+commented-out code. Git keeps the history.
 
-**Keep comments true.** A change that makes a comment wrong updates or removes
-it in the same commit.
+**State only what you have checked**, against the code or a source the comment
+cites. Mark a guess as a guess. A change that makes a comment wrong updates it in
+the same commit.
 
-**State only what you have checked.** Before you write what a comment says about
-this code, another module, a caller or the hardware, check it against the code
-or against a source the comment cites. Leave out a guess, or mark it as a guess
-and name the issue that will resolve it.
+**Do not copy values into a comment.** Name the constant, the issue or the
+document that defines the value.
 
-**Describe the code as it is now.** A comment does not report the change that
-produced it ("added a retry", "fixed per review") and is not addressed to the
-reviewer. That belongs in the commit message or the pull request.
-
-**Do not copy values into a comment.** Where a comment needs a value, a list of
-callers, a port or a timeout, it names the constant, the issue or the document
-that defines it. A copied value goes out of date when the original changes.
-
-**Keep comments short.** A comment inside a function body is three lines or
-fewer. A comment that records a constraint the code cannot show, of the kinds
-listed above, or a concurrency or safety invariant, may be up to eight lines,
-and names the issue or source behind it where there is one. An explanation that
-needs more, or that spans several files, goes in a document under `docs/`, and
-the comment links to it. Do not split one explanation into several adjacent
-comments to stay under the limit. A docstring opens with a one-sentence summary
-and documents only the function's contract. When a block needs a long comment to
-be understood, try a clearer name or a smaller function first.
-
-**Write complete sentences** that a developer can follow without the
-conversation or the pull request that produced the code.
+**Keep comments short**, in complete sentences. A comment inside a function body
+is three lines or fewer, or up to eight when it records a constraint the code
+cannot show. A longer explanation goes in a document under `docs/`, and the
+comment links to it. When a block needs a long comment to be understood, try a
+clearer name or a smaller function first.
 
 **TODO** comments name an issue: `# TODO(#123): drop once the MCU reports ...`.
-A TODO without an issue is lost.
 
-**Python docstrings** follow Google style. A one-line docstring is enough for a
-short, self-evident function. Use the multi-line form with `Args`, `Returns` and
-`Raises` when there is more to say:
+**Python docstrings** follow Google style. One line is enough for a
+self-evident function. Add `Args`, `Returns` and `Raises` when there is more to
+say:
 
 ```python
 # Illustrative; not a function in this repository.
@@ -176,8 +153,8 @@ ROS workspace's `src/`, and the scripts directories}}.
 
 All Python here runs on **Python 3.8**.
 
-- Annotate function signatures wherever practical (AGENTS.md §6), and
-  variables where the type is not obvious.
+- Annotate function signatures wherever practical, and variables where the type is
+  not obvious.
 - Prefer `str | None` and built-in generics (`list[int]`, `dict[str, int]`).
   3.8 accepts them only with `from __future__ import annotations` at the top of
   the file.
@@ -308,8 +285,7 @@ style.}}
 | YAML, XML, launch | 2-space indent | |
 | Markdown | Prose wrapped at about 80 columns | |
 
-**Python.** Write new code to the Ruff style within 88 columns. To check a file
-by hand, without installing anything into the venv:
+To check a Python file by hand, without installing anything into the venv:
 
 ```bash
 uvx ruff format --check --target-version py38 <file>
@@ -317,63 +293,39 @@ uvx ruff check --select E4,E7,E9,F --target-version py38 <file>
 ```
 
 Name the rule set on the command line, because a recent Ruff enables far more
-rules by default.
-
-**C++.** Format a file you create with `clang-format -i <file>`.
-
-Do not run a formatter over an existing file that is not already formatted
-(`ruff format --check <file>`, `clang-format --dry-run --Werror <file>`):
-format your own lines by hand and leave the rest.
-
-**Editor settings.** Trim trailing whitespace, end every file with a newline,
-use LF line endings, and do not let the editor reformat files on save unless
-the file already matches the target style.
+rules by default. Format a C++ file you create with `clang-format -i <file>`. Do
+not run a formatter over an existing file that is not already formatted: format
+your own lines and leave the rest (§1).
 
 ## 9. Tests
 
 - **A behaviour change comes with a test**: a bug with a test that reproduces it
   first, a feature with a test of what it promises.
-- **Name a new test file by the behaviour it holds**, as a sentence:
-  `test_a_stopped_mission_is_recorded_cancelled.py`. Existing
-  `test_<subject>.py` files keep their names.
 - **Tests pin the contract**: field names a consumer reads, status codes it
   branches on, the decision a function makes. They do not pin exact wording or
   fixture values.
-- **Expected values come from the behaviour you intend.** Take a test's cases
-  and expected values from the issue, the requirement or the contract its
-  consumer relies on, and write them out as literals. Do not run the code under
-  test and paste what it returns. Do not take them from a document, a comment or
-  a design until you have checked it against the code and the issue, because any
-  of them can be out of date (AGENTS.md §1). When these disagree, or the
+- **Expected values come from the behaviour you intend.** Take them from the
+  issue, the requirement or the contract a consumer relies on, and write them out
+  as literals. Do not run the code under test and paste what it returns. When the
   intended behaviour is unclear, ask before you write the test. A
   characterization test, written to record today's behaviour before a refactor,
   says so in its docstring.
-- **Test through the public API.** Check the result or the state a caller sees.
-  A test that breaks when the code is refactored with no change in behaviour is
-  checking the implementation: rewrite it. Use the real code where you can, a
-  fake where you cannot, and mock only at a boundary: the network, another
-  process, the ROS graph or the hardware.
-- **An automated test is deterministic and isolated.** It sets the clock and the
-  random seed it depends on, waits for a condition with a timeout in place of a
-  fixed `sleep`, creates and removes its own files and state, and passes when
-  run alone or in any order.
-- **A flaky test is a bug.** Open an issue, skip the test with a reason that
-  names the issue, and fix it. Do not rerun the suite or CI just to get a pass.
-  Every skip or expected failure names its issue.
-- **Keep a test only when its failure would matter**: the robot unsafe or out
-  of the operator's control, a contract a consumer reads broken, data lost, a
-  security boundary open, a decision taking the wrong branch, or a fixed bug
-  back. One test per behaviour, and a small table of representative and
-  boundary cases in place of every variant. No second test of what another
-  already pins, and no tests of constants, library behaviour or the test fakes,
-  except where a fake stands in for another component and its tests pin what
-  that component does.
-- **Do not record test counts in documents.** A count changes on every branch
-  that touches a test and conflicts at every merge.
-- **Check a new test fails without the change.** Revert the fix or break the
-  code and see it go red. A test that cannot fail proves nothing.
+- **Test through the public API.** A test that breaks when the code is refactored
+  with no change in behaviour is checking the implementation: rewrite it. Use the
+  real code where you can, a fake where you cannot, and mock only at a boundary:
+  the network, another process, the ROS graph or the hardware.
+- **An automated test is deterministic and isolated.** It controls the clock and
+  the random seed, waits for a condition in place of a fixed `sleep`, cleans up
+  after itself, and passes when run alone or in any order.
+- **A flaky test is a bug.** Skip it with a reason that names its issue, and fix
+  it. Do not rerun the suite just to get a pass.
+- **Check a new test fails without the change.** A test that cannot fail proves
+  nothing.
 - **Never loosen an assertion, skip a test or mock the failing part to reach
   green.** A failing test is a finding.
+- **Keep a test only when its failure would matter**: the robot is left unsafe, a
+  contract is broken, data is lost, a decision takes the wrong branch, or a fixed
+  bug comes back. One test per behaviour.
 - **No robot, ROS graph or hardware in an API service test.** They run in CI on
   a plain Python 3.8 image.
 
@@ -390,8 +342,8 @@ built and tested on Foxy, and the pull request says where and how.
 ## 10. Dependencies
 
 - **Add a dependency only when the standard library, ROS or an existing
-  dependency cannot do the job.** Each one is code to audit, a licence to
-  check, and something to install on every robot.
+  dependency cannot do the job.** Check its licence first, and name the licence in
+  the pull request.
 - The version must support Python 3.8, and the ROS package must exist for
   Foxy.
 - API service runtime packages go in `{{API_DIR}}/requirements.txt`, test and
@@ -399,29 +351,15 @@ built and tested on Foxy, and the pull request says where and how.
   package's `package.xml`.
 - A vendored package is recorded in {{VENDORED_README: the vendored packages
   README}}: upstream, commit, licence and every local modification.
-- Name the licence of a new dependency in the pull request.
 - A dependency change needs {{INSTALL_COMMAND: the command that installs
   dependencies or the rebuild step}} on each robot; say so in the pull request.
 
 ## 11. CI and deployment
 
-**CI** is GitHub Actions, `.github/workflows/ci.yml`, on every pull request to
-`main` and every push to `main`. [ci.md](ci.md) has the detail.
-
-| Job | Runs |
-| --- | --- |
-| {{JOB}} | {{WHAT it runs, on which runtime, and when its paths change}} |
-| `ci` | Aggregates the above; the one check to read |
-
-- Run the matching commands locally before you push. {{UNCOVERED: what CI does
-  not cover, such as the ROS workspace, the scripts and the shell scripts}};
-  those are on you.
-- {{WHETHER a red CI blocks the merge, and why.}} Treat it as blocking either
-  way: fix it, or say in the pull request why it is red.
-- A new job, or a new path for an existing job, updates `ci.yml`, the path
-  filter's test `.github/test_path_filter.sh`, and `ci.md` together.
-- Every job sets `timeout-minutes`, a new one included. [ci.md](ci.md) lists
-  the limits and how to read them.
+[ci.md](ci.md) lists the jobs and the paths that trigger them. Run the matching
+commands locally before you push. {{UNCOVERED: what CI does not cover, such as
+the ROS workspace and the shell scripts}} is checked by hand. Treat a red CI as
+blocking: fix it, or say in the pull request why it is red.
 
 **Deployment** is {{manual or automated}}. {{HOW a merged change reaches a
 robot, for example the checkout on that machine, the pull, the script that
@@ -430,38 +368,6 @@ so wait for approval (AGENTS.md §10).}}
 
 ## 12. Commits, branches and pull requests
 
-The process is in [CONTRIBUTING.md](../../CONTRIBUTING.md) §2 to §5. In short:
-
-- One branch per issue, cut from the current `origin/main`, named
-  `<type>/<what-it-does>`.
-- Conventional Commits: `type(scope): summary`, imperative, lower case, no
-  trailing period, ideally 72 characters or fewer. Types: `feat`, `fix`,
-  `docs`, `chore`, `refactor`, `test`. The scope is optional; when given, it is
-  the package or directory:
-  `fix(my_robot_bringup): ...`, `feat(chassis_driver): ...`.
-- One logical change per commit. Formatting and behaviour in separate commits.
-- `Fixes #<n>` closes the issue on merge; `Refs #<n>` links it.
-- The pull request targets `main` and explains what changed, why, and how it was
-  verified (CI, `colcon test`, on-stand), so a reviewer who has not opened the
-  issue can follow it.
-- Documents and comments the change makes wrong are updated in the same branch,
-  translated counterparts included (AGENTS.md §9).
-
-## 13. Review checklist
-
-Before asking for review, and when reviewing:
-
-| Check | |
-| --- | --- |
-| Scope | Every changed line serves the issue. No drive-by reformatting |
-| Runtime | Runs on Python 3.8 and ROS 2 Foxy; no 3.9+ API, no post-Foxy ROS API |
-| Types | Signatures annotated; pydantic and FastAPI annotations in the `typing` forms |
-| Errors | No swallowed exception; errors reach the client as a readable `detail` and the log with detail |
-| Safety | A lost command, connection or process leaves the robot stopped |
-| Latency | No blocking call in an `async` handler; nothing expensive on a polled endpoint |
-| Tests | New behaviour tested; the test fails without the change; suites pass locally |
-| Contract | An API change has its counterpart in {{CONSUMER_REPO}} (caller, mock, tests) |
-| ROS workspace | Built and tested on Foxy; new files installed by `setup.py` or `CMakeLists.txt` |
-| Formatting | New code follows the target style in §8; no whole-file reformatting |
-| Docs | Affected documents, READMEs and comments updated; translated counterparts kept in step |
-| Secrets | No credentials, tokens or `.env` content in the diff |
+Commits, branches and pull requests follow
+[CONTRIBUTING.md](../../CONTRIBUTING.md) §2 to §5. Formatting and behaviour
+changes go in separate commits.

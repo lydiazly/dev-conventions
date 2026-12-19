@@ -10,11 +10,11 @@ repository, replace the placeholders, and delete what the project does not need.
 
 | File | Purpose |
 | --- | --- |
-| `AGENTS.md` | Rules for AI agents and developers: how to think, scope and verify a change (§1 to §4), git (§5), docs (§9), actions outside the repo (§10), frontend and backend (§13, §14) |
+| `AGENTS.md` | Rules for AI agents and developers: how to think, scope and verify a change (§1 to §4), git (§5), docs (§9), actions outside the repo (§10) |
 | `CLAUDE.md` | Stub that imports `AGENTS.md` |
 | `CONTRIBUTING.md` | Issue triage, branches, commits, pull requests, bug documentation, review, versioning |
 | `docs/README.md` | Index of the documentation |
-| `docs/development/coding-standard.md` | Naming, comments, Python, TypeScript and Vue, shell, tests, CI, review checklist |
+| `docs/development/coding-standard.md` | Naming, comments, Python, TypeScript and Vue, shell, tests, CI |
 | `docs/development/frontend-development.md` | Frontend design, components, async, accessibility, console |
 | `docs/development/i18n-development.md` | How text on a page is translated |
 | `docs/development/ui-translations.md` | Entry format and glossary for the translations |

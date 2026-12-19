@@ -34,7 +34,7 @@ Working on the code. The process these sit inside is
 
 | Document | What it covers |
 | --- | --- |
-| [coding-standard.md](development/coding-standard.md) | The rules every change follows across the repository: naming, comments and docstrings, language style, formatting and linting, tests, dependencies, CI and deployment, commits, and the review checklist. Links to the area documents below for the detail |
+| [coding-standard.md](development/coding-standard.md) | The rules every change follows across the repository: naming, comments and docstrings, language style, formatting and linting, tests, dependencies, CI and deployment, and commits. Links to the area documents below for the detail |
 | [releases.md](development/releases.md) | Cutting a release: tag names and version numbers, pinning the commit, the annotated tag, the git bundle, the notes and the GitHub Release, and what a release does not contain |
 | [ci.md](development/ci.md) | The CI jobs, what triggers each one, their time limits, what is not covered, how to turn CI off and on, and how to reproduce a failure locally |
 | [frontend-development.md](development/frontend-development.md) | Writing UI code: reuse, the design rules and tokens, controls and their states, dialogs and notices, debounce and throttle, accessibility, and the layout on small screens |

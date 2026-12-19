@@ -15,7 +15,7 @@
 | `CLAUDE.md` | 导入 `AGENTS.md` 的桩文件 |
 | `CONTRIBUTING.md` | issue 分流、分支、提交、pull request、bug 文档、评审、按构建戳管理版本 |
 | `docs/README.md` | 文档索引 |
-| `docs/development/coding-standard.md` | 命名、注释、Python (3.8)、ROS 2、C++、shell、测试、CI、评审清单 |
+| `docs/development/coding-standard.md` | 命名、注释、Python (3.8)、ROS 2、C++、shell、测试、CI |
 | `docs/development/ci.md` | CI 任务、路径过滤、超时 |
 | `docs/development/bug-doc-template.md`、`bug-doc-example.md` | bug 说明的模板（作为评论发到 issue 上），以及一份用虚构 bug 填写的示例 |
 | `.github/ISSUE_TEMPLATE/` | bug 报告和功能请求模板 |
@@ -35,7 +35,7 @@
 ## 与 template-web-app 的区别
 
 - 运行环境是较旧的系统 Python (3.8) 和某个 ROS 2 发行版（例如 Foxy）。由此产生的
-  类型注解和发行版注意事项写在 AGENTS.md §1、§6 和 coding-standard.md §2 里。
+  类型注解和发行版注意事项写在 AGENTS.md §1 和 coding-standard.md §2、§5 里。
 - §10 和 §11 针对实体机器人：移动它、音量上限，以及重启持有 ROS 栈的服务。
 - 没有版本文件。发版时给仓库打 tag，正在运行的构建由 API 报告的构建戳标识
   （CONTRIBUTING.md §6）。

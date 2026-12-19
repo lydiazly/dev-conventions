@@ -16,7 +16,7 @@ template is `../template-web-app/`.
 | `CLAUDE.md` | Stub that imports `AGENTS.md` |
 | `CONTRIBUTING.md` | Issue triage, branches, commits, pull requests, bug documentation, review, versioning by build stamp |
 | `docs/README.md` | Index of the documentation |
-| `docs/development/coding-standard.md` | Naming, comments, Python (3.8), ROS 2, C++, shell, tests, CI, review checklist |
+| `docs/development/coding-standard.md` | Naming, comments, Python (3.8), ROS 2, C++, shell, tests, CI |
 | `docs/development/ci.md` | CI jobs, path filters, timeouts |
 | `docs/development/bug-doc-template.md`, `bug-doc-example.md` | Template for the bug write-up that is posted as a comment on the issue, and a completed example for an invented bug |
 | `.github/ISSUE_TEMPLATE/` | Bug report and feature request templates |
@@ -38,7 +38,7 @@ renumber a section, search for references to it.
 ## Differences from template-web-app
 
 - The runtime is an older system Python (3.8) and a ROS 2 distribution (for
-  example Foxy). AGENTS.md §1 and §6, and coding-standard.md §2, give the
+  example Foxy). AGENTS.md §1 and coding-standard.md §2 and §5 give the
   annotation and distribution cautions that follow from it.
 - §10 and §11 cover a physical robot: moving it, volume limits, and restarting
   the service that owns the ROS stack.

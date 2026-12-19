@@ -82,10 +82,8 @@ to `python3 -m venv` when it is not.
 
 **If uv is missing** (`uv --version` fails), ask the developer whether to
 install it, with the command for the machine's OS from the
-[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/#installation-methods):
-`brew install uv` on macOS, the standalone installer on Linux, and
-`winget install --id=astral-sh.uv -e` on Windows. Wait for the answer (§10). If
-the developer declines, use `python3 -m venv` and say which Python version the
+[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/#installation-methods).
+If the developer declines, use `python3 -m venv` and say which Python version the
 venv got.
 
 ## 2. Simplicity First
@@ -132,25 +130,18 @@ for example `npm run build`}} after a frontend change. For anything a page shows
 also open the page and use the changed part, including what it shows when the
 service behind it is unavailable.
 
-**Tests check what the code should do.** Take expected values from the issue,
-the requirement or the contract a consumer relies on, never from what the code
-under test returns. Tests must not use real hardware, the network, the
-wall clock or a fixed sleep. The rules are in
+**Tests check what the code should do**, so an expected value never comes from
+what the code under test returns. The rules are in
 [coding-standard.md §9](docs/development/coding-standard.md#9-tests).
 
 **Before you call a change done:**
 - Look for what it could break or hide: other callers, the other repositories,
   a deployed machine, and the failure paths as well as the working one. Say what
   you checked and what you could not.
-- Check the evidence is not circular. A test whose expected value comes from
-  the code under test, a document quoted as proof of the behaviour it was
-  written to describe, or a fix confirmed only by the log line it added proves
-  nothing.
 - Bring the documents and comments it affects up to date (§9).
 
-**Report the outcome.** End with what changed, why, the result and its
-evidence, and the next step, in a few lines. How you got there is not part of
-it.
+**Report the outcome** in a few lines: what changed, why, the result and its
+evidence, and the next step.
 
 ## 5. Git & Commits
 
@@ -209,22 +200,18 @@ git branch -d <branch>
 
 `git worktree remove` refuses a worktree with modified or untracked files:
 report them and leave the worktree, since `--force` needs the developer's
-go-ahead. It deletes the worktree's ignored files without asking, so first copy
-out anything written there that is worth keeping, such as recorded data. Remove
-only that pull request's worktree, and leave the others as they are.
+go-ahead. It deletes ignored files without asking, so first copy out anything
+worth keeping. Remove only that pull request's worktree.
 
 ## 6. Python Style
 
 Python follows [coding-standard.md](docs/development/coding-standard.md) §5 and
-§8: type annotations wherever practical, Google-style docstrings, and Ruff's
-style within 88 columns for the lines you write. Replace this section if the
-project's language is not Python.
+§8. Replace this section if the project's language is not Python.
 
 ## 7. Bug Handling
 
-Handle a bug, and write and post its bug doc, per `CONTRIBUTING.md` §3. Posting
-the doc on the issue is outward-facing, so it waits for the developer's go-ahead
-(§5).
+Handle a bug, and write its bug doc, per `CONTRIBUTING.md` §3. Posting the doc
+on the issue needs the developer's go-ahead (§5).
 
 ## 8. Superpowers specs & plans
 
@@ -256,24 +243,18 @@ logical and direct: say what a thing does, how to use it, and what the outcome i
   stop. If a contrast genuinely carries information, give it its own sentence.
 - Em dashes (`—`). A comma, a colon, a full stop or parentheses will do.
 
-**Comments** say why the code is written this way, describe the code as it is
-now, and state only what you checked. The change itself goes in the commit
-message. The rules, including length, are in
+**Comments** follow
 [coding-standard.md §4](docs/development/coding-standard.md#4-comments-and-docstrings).
 
-**Keep documentation current.** After changing behaviour, an API, a
-configuration key, a build step or a test suite, work out which documents that
-change invalidates, update them in the same branch, and then tell the developer
-which documents you updated and which ones you checked and left alone. Do not
-defer it to a follow-up. That includes the comments beside the code you changed.
-A document with a translated counterpart (for example `README.zh-CN.md`) changes
-together with it in the same branch, so the two say the same thing.
+**Keep documentation current.** Work out which documents and comments a change
+invalidates, update them in the same branch, and tell the developer which
+documents you updated. A document with a translated counterpart (for example
+`README.zh-CN.md`) changes together with it, so the two say the same thing.
 
 **Do not take outdated material as reference.** Everything under
-`docs/archive/`, and any file carrying a banner saying it is outdated,
-superseded or deprecated, is a record of what was true on its date. Do not use
-it to work out how the system behaves now, and do not copy code or conventions
-out of it. Read it only when the developer points you at it.
+`docs/archive/`, and any file with a banner saying it is outdated, records what
+was true on its date. Read it only when the developer points you at it, and do
+not copy code or conventions out of it.
 
 ## 10. Actions outside the repository
 
@@ -301,13 +282,10 @@ In this repo, watch for:
   scripts.}}
 
 **Kill by PID, after you look.** Before `kill` or `pkill`, list what would match
-with `pgrep -af <pattern>`, or `ps -o pid,ppid,user,etime,cmd -p <pid>` for one
-process, check that each is the process you mean, and kill that PID. A pattern
-matches more than it seems to: a broad pattern such as `pkill -f python3` takes
-down every Python service on the machine, and over `ssh` a `-f` pattern also
-matches the remote shell running the command. A process that belongs to a
-systemd unit is stopped with `systemctl`, which needs the developer's go-ahead
-like any other service action.
+with `pgrep -af <pattern>`, check that each is the process you mean, and kill
+that PID. A broad pattern such as `pkill -f python3` takes down every Python
+service on the machine. A process that belongs to a systemd unit is stopped with
+`systemctl`, which needs the developer's go-ahead.
 
 **Record what lasts.** A change that outlives the session, such as a package, a
 configuration file, an environment variable or a unit, goes into the document
@@ -368,23 +346,3 @@ bump, raise it with the developer. Once agreed, bump it with {{BUMP_COMMAND, for
 example `npm version <x.y.z> --no-git-tag-version`}}, which moves the lock file
 too. The reasoning is in `CONTRIBUTING.md` §6, and the release procedure in
 [releases.md](docs/development/releases.md).
-
-## 13. Frontend Development
-
-Every change keeps the interface languages working: text a page shows goes
-through `t()` with an entry in each language, and values that are sent, saved or
-compared are never translated
-([i18n-development.md](docs/development/i18n-development.md)).
-
-## 14. Backend Development
-
-Two rules from
-[backend-development.md](docs/development/backend-development.md) are the ones
-most often skipped:
-
-- **Look for an existing API before adding one.** Search {{WHERE: the route
-  modules, the mock's coverage table, the event tables}}. A new endpoint is
-  justified only when the resource or the semantics differ; a parameter or an
-  extra field on what exists beats a near-duplicate route.
-- **The mock follows the API**, in the same commit, so local development keeps
-  working with no upstream device or service attached.

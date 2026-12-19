@@ -88,10 +88,8 @@ to `python3 -m venv` when it is not. Build and run the ROS workspace in
 
 **If uv is missing** (`uv --version` fails), ask the developer whether to
 install it, with the command for the machine's OS from the
-[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/#installation-methods):
-`brew install uv` on macOS, the standalone installer on Linux, and
-`winget install --id=astral-sh.uv -e` on Windows. Wait for the answer (§10). If
-the developer declines, use `python3 -m venv` and say which Python version the
+[uv installation guide](https://docs.astral.sh/uv/getting-started/installation/#installation-methods).
+If the developer declines, use `python3 -m venv` and say which Python version the
 venv got.
 
 ## 2. Simplicity First
@@ -146,25 +144,18 @@ Run the suites the change touches: the table in
 one and how to run it. A change that CI does not cover is built and tested on the
 robot's distribution, and the pull request says where and how.
 
-**Tests check what the code should do.** Take expected values from the issue,
-the requirement or the contract a consumer relies on, never from what the code
-under test returns. Tests must not use a robot, the network, the wall clock or a
-fixed sleep. The rules are in
+**Tests check what the code should do**, so an expected value never comes from
+what the code under test returns. The rules are in
 [coding-standard.md §9](docs/development/coding-standard.md#9-tests).
 
 **Before you call a change done:**
 - Look for what it could break or hide: other callers, the other repository,
   a deployed robot, and the failure paths as well as the working one. Say what
   you checked and what you could not.
-- Check the evidence is not circular. A test whose expected value comes from
-  the code under test, a document quoted as proof of the behaviour it was
-  written to describe, or a fix confirmed only by the log line it added proves
-  nothing.
 - Bring the documents and comments it affects up to date (§9).
 
-**Report the outcome.** End with what changed, why, the result and its
-evidence, and the next step, in a few lines. How you got there is not part of
-it.
+**Report the outcome** in a few lines: what changed, why, the result and its
+evidence, and the next step.
 
 ## 5. Git & Commits
 
@@ -223,24 +214,18 @@ git branch -d <branch>
 
 `git worktree remove` refuses a worktree with modified or untracked files:
 report them and leave the worktree, since `--force` needs the developer's
-go-ahead. It deletes the worktree's ignored files without asking, so first copy
-out anything written there that is worth keeping, such as recorded data. Remove
-only that pull request's worktree, and leave the others as they are.
+go-ahead. It deletes ignored files without asking, so first copy out anything
+worth keeping. Remove only that pull request's worktree.
 
 ## 6. Python Style
 
 Python follows [coding-standard.md](docs/development/coding-standard.md) §5 and
-§8: type annotations wherever practical, Google-style docstrings, and Ruff's
-style within 88 columns for the lines you write. Write for the robot's Python
-version (§1). On 3.8, use `Optional[...]`, `List[...]` and `Dict[...]` from
-`typing` in Pydantic models and FastAPI route signatures, because 3.8 evaluates
-those annotations at runtime and rejects `str | None` and `list[int]` there.
+§8, and runs on the robot's Python version (§1).
 
 ## 7. Bug Handling
 
-Handle a bug, and write and post its bug doc, per `CONTRIBUTING.md` §3. Posting
-the doc on the issue is outward-facing, so it waits for the developer's go-ahead
-(§5).
+Handle a bug, and write its bug doc, per `CONTRIBUTING.md` §3. Posting the doc
+on the issue needs the developer's go-ahead (§5).
 
 ## 8. Superpowers specs & plans
 
@@ -272,24 +257,18 @@ logical and direct: say what a thing does, how to use it, and what the outcome i
   stop. If a contrast genuinely carries information, give it its own sentence.
 - Em dashes (`—`). A comma, a colon, a full stop or parentheses will do.
 
-**Comments** say why the code is written this way, describe the code as it is
-now, and state only what you checked. The change itself goes in the commit
-message. The rules, including length, are in
+**Comments** follow
 [coding-standard.md §4](docs/development/coding-standard.md#4-comments-and-docstrings).
 
-**Keep documentation current.** After changing behaviour, an API, a
-configuration key, a build step or a test suite, work out which documents that
-change invalidates, update them in the same branch, and then tell the developer
-which documents you updated and which ones you checked and left alone. Do not
-defer it to a follow-up. That includes the comments beside the code you changed.
-A document with a translated counterpart (for example `README.zh-CN.md`) changes
-together with it in the same branch, so the two say the same thing.
+**Keep documentation current.** Work out which documents and comments a change
+invalidates, update them in the same branch, and tell the developer which
+documents you updated. A document with a translated counterpart (for example
+`README.zh-CN.md`) changes together with it, so the two say the same thing.
 
 **Do not take outdated material as reference.** Everything under
-`docs/archive/`, and any file carrying a banner saying it is outdated,
-superseded or deprecated, is a record of what was true on its date. Do not use
-it to work out how the system behaves now, and do not copy code or conventions
-out of it. Read it only when the developer points you at it.
+`docs/archive/`, and any file with a banner saying it is outdated, records what
+was true on its date. Read it only when the developer points you at it, and do
+not copy code or conventions out of it.
 
 ## 10. Actions outside the repository
 
@@ -325,13 +304,10 @@ In this repo, watch for:
   that publishes a port off the robot for as long as it runs.}}
 
 **Kill by PID, after you look.** Before `kill` or `pkill`, list what would match
-with `pgrep -af <pattern>`, or `ps -o pid,ppid,user,etime,cmd -p <pid>` for one
-process, check that each is the process you mean, and kill that PID. A pattern
-matches more than it seems to: when the API runs as `python3 run.py` and the ROS
-stack runs as its child processes, `pkill -f python3` takes both down, and over
-`ssh` a `-f` pattern also matches the remote shell running the command. A
-process that belongs to a systemd unit is stopped with `systemctl`, which needs
-the developer's go-ahead like any other service action.
+with `pgrep -af <pattern>`, check that each is the process you mean, and kill
+that PID. When the ROS stack runs as child processes of the API,
+`pkill -f python3` takes both down. A process that belongs to a systemd unit is
+stopped with `systemctl`, which needs the developer's go-ahead.
 
 **Record what lasts.** A change that outlives the session, such as a package, a
 configuration file, an environment variable or a unit, goes into the document

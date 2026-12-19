@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Canonical agent instructions for this repo.
-Edit this file, not `CLAUDE.md`. `CLAUDE.md` imports this file.
+This file holds the canonical agent instructions for this repo. `CLAUDE.md`
+imports it, so add rules here.
 
 In this file, **the developer** means the person working with the agent in the
 current session.
@@ -27,14 +27,10 @@ it is unclear.
 
 ## 1. Git & Commits
 
-**Ask before anything that leaves the working tree.** Never `git commit`,
-`git push`, open a pull request, or file an issue on your own initiative:
-propose it and wait for explicit approval. This binds AI assistants and
-agent-driven workflows too, including plugin skills that execute plans: they may
-read and edit files freely, but each commit, push, `gh pr create`, and
-`gh issue create` needs its own go-ahead. Approval for one action is not
-approval for the next. Editing files locally is not covered, and needs no
-confirmation.
+**Ask before anything that leaves the working tree.** Each `git commit`,
+`git push`, `gh pr create` and `gh issue create` needs its own go-ahead from the
+developer, whatever skill or workflow is running. Editing files locally needs
+none.
 
 **Start every branch in its own worktree.** The main checkout stays on `main`.
 From the top of the main checkout, create the branch and its worktree together

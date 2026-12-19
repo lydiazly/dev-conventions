@@ -21,8 +21,11 @@ say which, and that the shared rules are kept the same in all of them.}}
 
 ## 1. Scope and existing code
 
-- **New code follows this standard.** Existing code is changed to follow it only
-  when the change has another reason to touch those lines.
+- **New and changed code follows this standard**, even where the code around it
+  does not. Existing code is not a template: check a pattern against this
+  standard before you copy it.
+- **A refactor or redesign may replace the current structure.** AGENTS.md §3 says
+  what to settle before it starts.
 - **Do not reformat or restyle code you are not otherwise changing.** A style
   fix mixed into a feature buries the real change in the diff.
 - **A violation you walk past is reported**, and becomes a GitHub issue if it is
